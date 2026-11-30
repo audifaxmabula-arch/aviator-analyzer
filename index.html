@@ -130,12 +130,12 @@ function render(){
   document.getElementById("signalDesc").textContent="Rekodi rounds ili kuona trend ya historia.";
   return;
  }
+const avg = rounds.reduce((a,b)=>a+b,0) / rounds.length;
+const med = median(rounds);
 
- const avg=rounds.reduce((a,b)=>a+b,0)/t;
- const med=median(rounds);
- const low=rounds.filter(x=>x<2).length;
- const mid=rounds.filter(x=>x>=2&&x<10).length;
- const high=rounds.filter(x=>x>=10).length;
+const low = rounds.filter(x=>x<2).length;
+const mid = rounds.filter(x=>x>=2 && x<10).length;
+const high = rounds.filter(x=>x>=10).length;
 
  document.getElementById("avg").textContent=avg.toFixed(2)+"x";
  document.getElementById("median").textContent=med.toFixed(2)+"x";
